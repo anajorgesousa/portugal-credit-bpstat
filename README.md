@@ -24,7 +24,7 @@ The data were retrieved on 3 December 2026 and checked again on 4 December 2026,
 
 1. `01_explorar_bpstat.ipynb` – downloads the series with Python (requests and pandas), plots them, describes the main changes, checks whether the fall in the overdue loan ratio came from overdue loans, total loans or write-offs, and saves the data as CSV files in `data/`.
 2. `02_sql_queries.ipynb` – loads the CSV files into a SQLite database and queries it with SQL (GROUP BY, JOIN and CASE WHEN).
-3. `03_monthly_change.ipynb` – splits each monthly change in the overdue loan ratio into the part due to overdue loans and the part due to total loans, lists the largest changes and compares them with write-offs.
+3. `03_monthly_change.ipynb` – splits each monthly change in the overdue loan ratio into the part due to overdue loans and the part due to total loans, lists the largest changes, with a chart of each split into the two parts, and compares them with write-offs.
 4. `04_data_checks.ipynb` – checks the data files for missing months, duplicated dates, missing and negative values, large monthly jumps and revisions by Banco de Portugal.
 
 ## Monthly update
