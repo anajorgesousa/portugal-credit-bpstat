@@ -2,6 +2,10 @@
 
 Overdue loans and interest rates of Portuguese companies, using public data from Banco de Portugal (BPstat), analysed with Python and SQL. A monthly update script downloads the data, checks it and explains the change in the last month. A Power BI dashboard is in progress.
 
+![Overdue loan ratio of Portuguese companies by sector, January 1998 to October 2026](images/overdue_ratio_by_sector.png)
+
+*Overdue loans as a percentage of total loans, by sector. Source: Banco de Portugal (BPstat). Chart from `01_explore_bpstat.ipynb`.*
+
 ## Data
 
 Monthly series for non-financial corporations from the [BPstat](https://bpstat.bportugal.pt) public API (no login needed):
@@ -22,7 +26,7 @@ The data were retrieved on 3 December 2026 and checked again on 4 December 2026,
 
 ## Notebooks
 
-1. `01_explorar_bpstat.ipynb` – downloads the series with Python (requests and pandas), plots them, describes the main changes, checks whether the fall in the overdue loan ratio came from overdue loans, total loans or write-offs, and saves the data as CSV files in `data/`.
+1. `01_explore_bpstat.ipynb` – downloads the series with Python (requests and pandas), plots them, describes the main changes, checks whether the fall in the overdue loan ratio came from overdue loans, total loans or write-offs, and saves the data as CSV files in `data/`.
 2. `02_sql_queries.ipynb` – loads the CSV files into a SQLite database and queries it with SQL (GROUP BY, JOIN and CASE WHEN).
 3. `03_monthly_change.ipynb` – splits each monthly change in the overdue loan ratio into the part due to overdue loans and the part due to total loans, lists the largest changes, with a chart of each split into the two parts, and compares them with write-offs.
 4. `04_data_checks.ipynb` – checks the data files for missing months, duplicated dates, missing and negative values, large monthly jumps and revisions by Banco de Portugal.
@@ -48,6 +52,12 @@ The data were retrieved on 3 December 2026 and checked again on 4 December 2026,
 - Construction and real estate was the most affected sector, with an average of 26.3% in 2013–2017, and is the only sector still above its 2003–2007 level.
 - The ratio peaked when the interest rate on new loans had already fallen to between 3.01% and 3.74%, so the two series show no simple, immediate link.
 - The data checks found no missing months or duplicated dates. They found one negative write-off (–€11.5 million in February 2025) and a 6.4% fall in total loans in December 2014 with almost no change in the ratio, so comparisons of total loans across that month need care.
+
+## Limitations
+
+- The data are monthly totals, not individual loans. They do not show whether the loans written off were overdue, and new loans became overdue over the same period. The comparison between write-offs and the fall in overdue loans is therefore only approximate.
+- The overdue loan ratio is not the non-performing loan (NPL) ratio. NPLs follow a supervisory definition, which also includes loans that the borrower is unlikely to repay in full, even if no payment is late yet.
+- The split of each monthly change depends on the order of the two steps: the change in overdue loans is divided by this month's total loans, and the effect of total loans uses last month's overdue loans. The opposite order would give slightly different parts, with the same sum.
 
 ## How to run
 
